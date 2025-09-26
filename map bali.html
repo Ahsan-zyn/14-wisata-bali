@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>14 Wisata Bali dengan Foto</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, #ff7043, #ff9800);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    #map { flex: 1; width: 100%; }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .label {
+      background: white;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .leaflet-popup-content img {
+      width: 100%;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>🌴 14 Wisata Bali 🌴</header>
+  <div id="map"></div>
+  <footer>✨ Explore Bali - Surga Wisata Indonesia ✨</footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const initialView = { coords: [-8.4095, 115.1889], zoom: 9 };
+    const map = L.map('map').setView(initialView.coords, initialView.zoom);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const places = [
+      {
+        name: "Tanah Lot",
+        coords: [-8.6216, 115.0866],
+        image: "https://kura2bus.com/blog/wp-content/uploads/2024/01/IMG_2504.png",
+        desc: "Pura Tanah Lot adalah pura laut ikonik yang berdiri di atas batu karang besar. Terkenal untuk menyaksikan matahari terbenam yang menakjubkan."
+      },
+      {
+        name: "Pura Besakih",
+        coords: [-8.3763, 115.4509],
+        image: "https://www.baliagatour.co.id/wp-content/uploads/2025/05/Sejarah-Pura-Besakih-yang-Menjadi-Pura-Terbesar-di-Bali.jpg",
+        desc: "Pura Agung Besakih adalah pura terbesar dan tersuci di Bali, berada di lereng Gunung Agung, pusat spiritual Hindu Bali."
+      },
+      {
+        name: "Pantai Kuta",
+        coords: [-8.7177, 115.1682],
+        image: "https://images.pexels.com/photos/457881/pexels-photo-457881.jpeg",
+        desc: "Pantai Kuta terkenal dengan pasir putih panjang, ombak besar untuk berselancar, serta suasana malam yang meriah."
+      },
+      {
+        name: "Gunung Batur",
+        coords: [-8.2396, 115.3756],
+        image: "https://images.pexels.com/photos/21014/pexels-photo.jpg",
+        desc: "Gunung Batur adalah gunung berapi aktif yang populer untuk trekking saat subuh agar bisa menyaksikan matahari terbit."
+      },
+      {
+        name: "Ubud Monkey Forest",
+        coords: [-8.5190, 115.2630],
+        image: "https://images.pexels.com/photos/34950/pexels-photo.jpg",
+        desc: "Hutan suci yang dihuni ratusan monyet ekor panjang. Juga terdapat pura kuno di dalam kawasan ini."
+      },
+      {
+        name: "Pantai Lovina",
+        coords: [-8.1667, 115.0333],
+        image: "https://images.pexels.com/photos/193831/pexels-photo-193831.jpeg",
+        desc: "Pantai Lovina terkenal dengan wisata lumba-lumba liar di pagi hari, suasananya tenang dan alami."
+      },
+      {
+        name: "Nusa Penida",
+        coords: [-8.7277, 115.5444],
+        image: "https://images.pexels.com/photos/189349/pexels-photo-189349.jpeg",
+        desc: "Pulau Nusa Penida populer dengan tebing dramatis dan pantai ikonik seperti Kelingking Beach."
+      },
+      {
+        name: "Pantai Sanur",
+        coords: [-8.6950, 115.2625],
+        image: "https://images.pexels.com/photos/106898/pexels-photo-106898.jpeg",
+        desc: "Pantai Sanur lebih tenang dibanding Kuta, cocok untuk keluarga, serta memiliki jalur sepeda tepi pantai."
+      },
+      {
+        name: "Garuda Wisnu Kencana",
+        coords: [-8.8100, 115.1680],
+        image: "https://images.pexels.com/photos/235142/pexels-photo-235142.jpeg",
+        desc: "GWK menampilkan patung raksasa Dewa Wisnu menaiki Garuda, dengan taman budaya dan pertunjukan seni."
+      },
+      {
+        name: "Pantai Jimbaran",
+        coords: [-8.7770, 115.1700],
+        image: "https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg",
+        desc: "Pantai Jimbaran terkenal dengan seafood segar di pinggir pantai, populer untuk makan malam sambil menunggu sunset."
+      },
+      {
+        name: "Pantai Padang-Padang",
+        coords: [-8.8187, 115.1033],
+        image: "https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg",
+        desc: "Pantai kecil tersembunyi di balik tebing kapur, populer untuk berselancar dan pernah jadi lokasi syuting film."
+      },
+      {
+        name: "Jatiluwih Rice Terrace",
+        coords: [-8.3739, 115.1321],
+        image: "https://images.pexels.com/photos/38830/pexels-photo-38830.jpeg",
+        desc: "Jatiluwih menampilkan sawah berundak luas dengan sistem Subak, sudah menjadi warisan budaya UNESCO."
+      },
+      {
+        name: "Pantai Balangan",
+        coords: [-8.8006, 115.1040],
+        image: "https://images.pexels.com/photos/450753/pexels-photo-450753.jpeg",
+        desc: "Pantai Balangan cocok untuk peselancar, terkenal dengan pasir putih panjang dan pemandangan alami."
+      },
+      {
+        name: "Menjangan Island",
+        coords: [-8.0889, 114.5189],
+        image: "https://images.pexels.com/photos/63901/pexels-photo-63901.jpeg",
+        desc: "Pulau Menjangan populer untuk snorkeling dan diving karena airnya jernih serta terumbu karang indah."
+      }
+    ];
+
+    // Tambahkan marker + popup + label
+    places.forEach(place => {
+      const marker = L.marker(place.coords).addTo(map);
+      marker.bindPopup(
+        `<strong>${place.name}</strong><br>
+         <img src="${place.image}" alt="${place.name}" /><br>
+         <p>${place.desc}</p>`
+      );
+
+      const label = L.divIcon({
+        className: "label",
+        html: place.name,
+        iconSize: null
+      });
+      L.marker(place.coords, { icon: label }).addTo(map);
+
+      marker.on('click', () => {
+        map.flyTo(place.coords, 13, {
+          animate: true,
+          duration: 5.5,
+          easeLinearity: 0.2
+        });
+      });
+
+      marker.on('popupclose', () => {
+        map.flyTo(initialView.coords, initialView.zoom, {
+          animate: true,
+          duration: 6.0,
+          easeLinearity: 0.2
+        });
+      });
+    });
+  </script>
+</body>
+</html>
